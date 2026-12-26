@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Теодор Макагон — Aero / UAV</title>
+<meta name="description" content="Теодор Макагон — аеродинаміка літальних апаратів, розробка БПЛА.">
+<link rel="canonical" href="https://47teodor-collab.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://47teodor-collab.github.io/">
+<meta property="og:title" content="Teodor Makagon — Aerodynamics &amp; UAV engineering">
+<meta property="og:description" content="Aircraft aerodynamics, UAV design with interactive 3D models, Cessna 152 pilot. Student at Kyiv Aviation Institute.">
+<meta property="og:image" content="https://47teodor-collab.github.io/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2304070c'/%3E%3Cpath d='M16 4 28 26 16 21 4 26z' fill='%236fe0ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<!-- ============ LANGUAGE GATE ============ -->
+<div class="gate" id="gate" role="dialog" aria-label="Оберіть мову / Choose a language" hidden>
+  <button class="gate-half" data-lang="uk" lang="uk">
+    <span class="gate-name">Теодор Макагон</span>
+    <span class="gate-lang">Українська</span>
+    <span class="gate-go">Увійти →</span>
+  </button>
+  <button class="gate-half" data-lang="en" lang="en">
+    <span class="gate-name">Teodor Makagon</span>
+    <span class="gate-lang">English</span>
+    <span class="gate-go">Enter →</span>
+  </button>
+</div>
+
+<div class="grid-bg" id="gridBg"></div>
+<div class="sweep" id="sweep"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <a href="#hero" class="logo" data-go="hero"><span>TM</span><i>/47</i></a>
+  <ul id="navLinks">
+    <li><a href="#experience" data-go="experience" data-en="01 Projects">01 Проєкти</a></li>
+    <li><a href="#project" data-go="project" data-en="02 3D models">02 3D-моделі</a></li>
+    <li><a href="#aviation" data-go="aviation" data-en="03 Aviation">03 Авіація</a></li>
+    <li><a href="#education" data-go="education" data-en="04 Education">04 Освіта</a></li>
+    <li><a href="#volunteer" data-go="volunteer" data-en="05 Volunteering">05 Волонтерство</a></li>
+    <li><a href="#team" data-go="team" data-en="06 Team">06 Команда</a></li>
+    <li><a href="#contact" data-go="contact" data-en="07 Contact">07 Контакт</a></li>
+  </ul>
+  <div class="lang-switch" role="group" aria-label="Мова / Language">
+    <button data-lang="uk" lang="uk">УКР</button><button data-lang="en" lang="en">ENG</button>
+  </div>
+</nav>
+
+<nav class="pager" id="pager" aria-label="Екрани"></nav>
+
+<main id="deck">
+
+<!-- ============ 00 HERO ============ -->
+<section class="slide hero" id="hero" data-title="Старт" data-title-en="Start">
+  <div class="hero-media" id="heroMedia">
+    <div class="hero-img-wrap" id="heroImgWrap">
+      <img id="heroImg" src="assets/stage.jpg" alt="Теодор Макагон у центрі сцени разом з акторським складом мюзиклу">
+    </div>
+    <div class="hero-shade"></div>
+    <div class="scan"></div>
+    <div class="lock-line h" id="lockH"></div>
+    <div class="lock-line v" id="lockV"></div>
+    <div class="lock" id="lock">
+      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+      <div class="lock-tag">
+        <span data-en="TGT-01 · TEODOR MAKAHON">TGT-01 · ТЕОДОР МАКАГОН</span>
+        <span class="ok">● LOCK · CONF 0.99</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-hud top" data-fx>
+    <span><b class="rec"></b> FEED_01 / STAGE</span>
+    <span class="hide-sm">50.4501°N 30.5234°E</span>
+    <span id="clock">--:--:-- UTC</span>
+  </div>
+
+  <div class="hero-content">
+    <p class="kicker">// AERODYNAMICS · UAV ENGINEERING</p>
+    <h1 data-en="Teodor<br>Makagon">Теодор<br>Макагон</h1>
+    <p class="lead" data-en="Aircraft aerodynamics, UAV and autonomous systems development. Student at KAI, Cessna&nbsp;152 pilot.">Аеродинаміка літальних апаратів, розробка БПЛА та автономних систем. Студент КАІ, пілот Cessna&nbsp;152.</p>
+    <div class="telemetry" data-fx>
+      <div><b data-count="3">0</b><small data-en="UAV TYPES BUILT">ТИПИ БПЛА</small></div>
+      <div><b data-count="46">0</b><small data-en="FLIGHT HOURS">ГОД · НАЛІТ</small></div>
+      <div><b data-count="11">0</b><small data-en="SOLO HOURS">ГОД · SOLO</small></div>
+      <div><b data-en="KAI">КАІ</b><small data-en="KYIV">КИЇВ</small></div>
+    </div>
+    <div class="cta" data-fx>
+      <button class="btn primary" data-go="experience" data-en="Projects →">Проєкти →</button>
+      <button class="btn" data-go="contact" data-en="Get in touch">Зв’язатися</button>
+    </div>
+  </div>
+  <div class="wheel-cue" data-fx><span class="mouse"><i></i></span><small>SCROLL · SWIPE</small></div>
+</section>
+
+<!-- ============ 01 PROJECTS (cards are built from js/projects.js) ============ -->
+<section class="slide" id="experience" data-title="Проєкти" data-title-en="Projects">
+  <div class="slide-body"><div class="wrap">
+    <div class="sec-head">
+      <span class="code">SEC.01</span><h2 data-en="Many drones, many designs">Багато дронів, різні моделі</h2><span class="rule"></span>
+    </div>
+    <p class="big exp-lead" data-en="I have built a lot of drones of different types. These are the latest ones: open any of them to turn the 3D model around and read about it. One stays under wraps for now.">Я зробив багато дронів різних типів. Тут останні з них: відкрий будь-який, щоб покрутити 3D-модель і почитати про нього. Один поки що залишиться в таємниці.</p>
+    <div class="uav-grid" id="uavGrid"></div>
+  </div></div>
+</section>
+
+<!-- ============ 02 3D VIEWER (content from js/projects.js) ============ -->
+<section class="slide" id="project" data-title="3D-моделі" data-title-en="3D models">
+  <div class="slide-body"><div class="wrap">
+    <div class="pv-tabs" id="pvTabs" role="tablist" data-fx></div>
+    <div class="pv">
+      <div class="pv-stage" id="pvStage" data-fx>
+        <canvas id="pvCanvas" aria-label="3D"></canvas>
+        <div class="pv-status" id="pvStatus" aria-live="polite"></div>
+        <div class="pv-tools" id="pvTools">
+          <button data-tool="spin" aria-pressed="true" data-en="Spin">Обертання</button>
+          <button data-tool="wire" aria-pressed="false" data-en="Mesh">Сітка</button>
+          <button data-tool="in" aria-label="Zoom in">+</button>
+          <button data-tool="out" aria-label="Zoom out">−</button>
+          <button data-tool="reset" data-en="Reset">Скинути</button>
+        </div>
+      </div>
+      <div class="pv-info" id="pvInfo"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 03 AVIATION ============ -->
+<section class="slide" id="aviation" data-title="Авіація" data-title-en="Aviation">
+  <div class="slide-body"><div class="wrap">
+    <div class="sec-head">
+      <span class="code">SEC.03</span><h2 data-en="Aviation and engineering">Авіація та інженерія</h2><span class="rule"></span><span class="meta">REF: FLT-LOG</span>
+    </div>
+    <div class="avi-grid">
+      <div class="gauge-card" data-fx>
+        <svg viewBox="0 0 200 200" class="gauge" aria-label="Наліт: 46 годин, з них 11 соло">
+          <circle cx="100" cy="100" r="80" class="g-track"/>
+          <circle cx="100" cy="100" r="80" class="g-total" pathLength="100" style="--v:100"/>
+          <circle cx="100" cy="100" r="64" class="g-track"/>
+          <circle cx="100" cy="100" r="64" class="g-solo" pathLength="100" style="--v:23.9"/>
+          <g class="g-ticks"></g>
+          <text x="100" y="96" text-anchor="middle" class="g-num">46</text>
+          <text x="100" y="118" text-anchor="middle" class="g-lbl">FLIGHT HRS</text>
+        </svg>
+        <div class="legend">
+          <span data-en='<i class="c1"></i>Total flight time: 46 h'><i class="c1"></i>Загальний наліт — 46 год</span>
+          <span data-en='<i class="c2"></i>Solo flights: 11 h'><i class="c2"></i>Самостійні польоти — 11 год</span>
+          <span data-en='<i class="c3"></i>Aircraft: Cessna 152'><i class="c3"></i>Тип: Cessna 152</span>
+        </div>
+      </div>
+      <ul class="log">
+        <li data-fx><span class="t">LOG-01</span><p data-en="46 hours of flight experience">46 годин льотного досвіду</p></li>
+        <li data-fx><span class="t">LOG-02</span><p data-en="11 hours of solo flights">11 годин самостійних польотів</p></li>
+        <li data-fx><span class="t">ENG-01</span><p data-en="Designing and building quadcopters">Створення та моделювання квадрокоптерів</p></li>
+        <li data-fx><span class="t">ENG-02</span><p data-en="Building radio-controlled aircraft">Створення радіокерованих літаків</p></li>
+        <li data-fx><span class="t">R&amp;D</span><p data-en="Design of UAVs and autonomous aviation systems">Проєктування БПЛА та автономних авіаційних систем</p></li>
+      </ul>
+    </div>
+    <div class="media-row">
+      <figure class="feed photo" data-fx>
+        <img src="assets/cessna.jpg" alt="Заправка Cessna на аеродромі, захід сонця" loading="lazy" style="object-position:50% 72%">
+        <figcaption><span data-en="Cessna · refuelling">Cessna · заправка</span></figcaption>
+      </figure>
+      <figure class="feed loop" data-fx>
+        <img src="assets/cockpit.jpg" alt="Теодор у кабіні Cessna, рука на важелі газу" loading="lazy">
+        <video muted loop playsinline preload="none" data-src="assets/cockpit.mp4"></video>
+        <button class="reel-btn" type="button"></button>
+        <figcaption><span data-en="In the Cessna cockpit">У кабіні Cessna</span></figcaption>
+      </figure>
+      <figure class="feed loop" data-fx>
+        <img src="assets/touchgo.jpg" alt="Cessna OK-FAJ під керуванням Теодора торкається смуги й знову злітає" loading="lazy">
+        <video muted loop playsinline preload="none" data-src="assets/touchgo.mp4"></video>
+        <button class="reel-btn" type="button"></button>
+        <figcaption><span data-en="Touch-and-go · me at the controls">Посадка і зліт · за штурвалом я</span></figcaption>
+      </figure>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 04 EDUCATION ============ -->
+<section class="slide" id="education" data-title="Освіта" data-title-en="Education">
+  <div class="slide-body"><div class="wrap">
+    <div class="sec-head">
+      <span class="code">SEC.04</span><h2 data-en="Education">Освіта</h2><span class="rule"></span><span class="meta">REF: EDU</span>
+    </div>
+    <div class="split">
+      <ol class="timeline">
+        <li class="now">
+          <span class="node"></span>
+          <p class="kicker" data-en="NOW · KYIV">ЗАРАЗ · КИЇВ</p>
+          <h3 data-en="National University “Kyiv Aviation Institute”">Національний університет «Київський авіаційний інститут»</h3>
+          <p data-en="Student">Студент</p>
+        </li>
+        <li>
+          <span class="node"></span>
+          <p class="kicker" data-en="KHARKIV">ХАРКІВ</p>
+          <h3 data-en="Boiko School">Авторська школа Бойка</h3>
+          <p data-en="Graduated with honours">Закінчив з відзнакою</p>
+        </li>
+      </ol>
+      <figure class="feed photo kai" data-fx>
+        <img src="assets/kai.jpg" alt="Хол КАІ: авіаційний двигун на стенді та сині колони з логотипом KAI" loading="lazy">
+        <figcaption><span data-en="KAI · aircraft engine in the hall">КАІ · авіаційний двигун у холі</span></figcaption>
+      </figure>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 05 VOLUNTEER ============ -->
+<section class="slide" id="volunteer" data-title="Волонтерство" data-title-en="Volunteering">
+  <div class="slide-body"><div class="wrap">
+    <div class="sec-head">
+      <span class="code">SEC.05</span><h2 data-en="Volunteering">Волонтерство</h2><span class="rule"></span><span class="meta">REF: VOL</span>
+    </div>
+    <div class="vol-grid">
+      <article class="feature" data-fx>
+        <p class="kicker" data-en="CHARITY PROJECT">БЛАГОДІЙНИЙ ПРОЄКТ</p>
+        <h3 data-en="“Listen to the Heart”">«Слухай серце»</h3>
+        <ul class="checks">
+          <li data-en="Restarted the project after it had been put on hold">Відновив проєкт після його призупинення</li>
+          <li data-en="Organised charity tournaments and events">Організовував благодійні турніри та заходи</li>
+          <li data-en="Ran a FIFA tournament and other competitions">Організував турнір з FIFA та інші змагання</li>
+          <li data-en="The teachers’ badminton tournament raised <b>×2</b> the previous one">Турнір з бадмінтону серед учителів зібрав <b>×2</b> коштів</li>
+          <li data-en="Helped organise charity concerts">Організація благодійних концертів</li>
+          <li data-en="Interviewed by ICTV for a report on the project">Інтерв’ю для ICTV у сюжеті про проєкт</li>
+        </ul>
+      </article>
+      <div class="vol-side">
+        <figure class="feed clip" data-fx>
+          <div class="clip-frame">
+            <img src="assets/ictv.jpg" alt="Інтерв’ю для ICTV: Теодор Макагон, випускник Авторської школи Бойка" loading="lazy">
+            <video muted loop playsinline preload="none" data-src="assets/ictv.mp4"></video>
+          </div>
+          <figcaption><span data-en='<b class="rec"></b> ICTV report'><b class="rec"></b> Сюжет ICTV</span><button class="clip-sound" type="button"></button><button class="reel-btn" type="button"></button></figcaption>
+        </figure>
+        <article class="card" data-fx>
+          <p class="kicker" data-en="INTERNATIONAL ECO PROJECT">МІЖНАРОДНИЙ ЕКО-ПРОЄКТ</p>
+          <h3>Greening Planet</h3>
+          <p data-en="Took part in an international environmental project.">Учасник міжнародного екологічного проєкту.</p>
+        </article>
+        <article class="card" data-fx>
+          <p class="kicker" data-en="ANIMAL SHELTER">ПРИТУЛОК ДЛЯ ТВАРИН</p>
+          <h3>Animals Kharkiv</h3>
+          <p data-en="Organised fundraising for the shelter.">Організовував збір коштів для притулку.</p>
+        </article>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 06 TEAM ============ -->
+<section class="slide" id="team" data-title="Команда" data-title-en="Team">
+  <div class="slide-body"><div class="wrap">
+    <div class="sec-head">
+      <span class="code">SEC.06</span><h2 data-en="Team and stage">Команда та сцена</h2><span class="rule"></span><span class="meta">REF: CREW</span>
+    </div>
+    <div class="team-grid">
+      <div class="team-cards">
+        <article class="card" data-fx>
+          <p class="kicker" data-en="TEAM SPORT">КОМАНДНИЙ ДОСВІД</p>
+          <h3 data-en='<span data-count="12">0</span> years of professional sport'><span data-count="12">0</span> років професійного спорту</h3>
+          <p data-en="Basketball, football and hockey. Teamwork and communication under time pressure.">Баскетбол, футбол і хокей. Робота в команді, комунікація в умовах обмеженого часу.</p>
+        </article>
+        <article class="card" data-fx>
+          <p class="kicker" data-en="SOUND ENGINEER · SCHOOL CAMP">ЗВУКОРЕЖИСЕР · ШКІЛЬНИЙ ТАБІР</p>
+          <h3 data-en="Sound and tech">Звук та техніка</h3>
+          <p data-en="Working with an audience and fixing technical problems live, whatever comes up.">Робота з аудиторією, технічні проблеми під час заходів, непередбачувані ситуації.</p>
+        </article>
+        <article class="card" data-fx>
+          <p class="kicker" data-en="SCHOOL MUSICALS">ШКІЛЬНІ МЮЗИКЛИ</p>
+          <h3 data-en="Lead roles">Головні ролі</h3>
+          <p data-en="Played lead roles in school musicals.">Виконував головні ролі у шкільних мюзиклах.</p>
+        </article>
+      </div>
+      <figure class="feed" id="reel" data-fx>
+        <img src="assets/stage.jpg" alt="Фінальна сцена мюзиклу" loading="lazy">
+        <video muted loop playsinline preload="none" data-src="assets/stage-reel.mp4?v=4" data-src-mobile="assets/stage-reel-mobile.mp4?v=4" aria-hidden="true"></video>
+        <button class="reel-btn" type="button"></button>
+        <div class="reel-bar" aria-hidden="true"></div>
+        <figcaption><span data-en='<b class="rec"></b> MUSICALS'><b class="rec"></b> МЮЗИКЛИ</span><span class="reel-label"></span></figcaption>
+      </figure>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 07 CONTACT ============ -->
+<section class="slide" id="contact" data-title="Контакт" data-title-en="Contact">
+  <div class="slide-body"><div class="wrap">
+    <div class="sec-head">
+      <span class="code">SEC.07</span><h2 data-en="Languages and contact">Мови та контакт</h2><span class="rule"></span><span class="meta">COMMS</span>
+    </div>
+    <div class="split">
+      <div>
+        <div class="lang" data-fx>
+          <div class="lang-row"><span data-en="Ukrainian">Українська</span><span class="lv">NATIVE</span></div>
+          <div class="bar"><i style="--w:100%"></i></div>
+          <div class="lang-row"><span data-en="English">Англійська</span><span class="lv">C1 · TOEFL iBT 100/120</span></div>
+          <div class="bar"><i style="--w:83%"></i></div>
+          <div class="cefr"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span class="on">C1</span><span>C2</span></div>
+          <a class="cert" href="assets/toefl-ibt-c1.pdf" target="_blank" rel="noopener" data-en="TOEFL certificate · PDF ↗">Сертифікат TOEFL · PDF ↗</a>
+        </div>
+        <div class="term" data-fx>
+          <div><span class="p">teodor@kai:~$</span> strengths --list</div>
+          <div class="err" data-en="ERR overflow: too many to list :)">ERR overflow: їх забагато, щоб перелічувати :)</div>
+          <div><span class="p">teodor@kai:~$</span> <span class="cursor"></span></div>
+        </div>
+      </div>
+      <div class="contact" data-fx>
+        <a href="mailto:47teodor@gmail.com"><span>EMAIL</span><b>47teodor@gmail.com</b></a>
+        <a href="https://t.me/teodor_makagon" target="_blank" rel="noopener"><span>TELEGRAM</span><b>@teodor_makagon</b></a>
+        <a href="https://instagram.com/teodor_makagon" target="_blank" rel="noopener"><span>INSTAGRAM</span><b>@teodor_makagon</b></a>
+        <div class="static"><span>BASE</span><b>Kyiv — Kharkiv, Ukraine</b></div>
+      </div>
+    </div>
+    <p class="foot" data-en="© 2026 Teodor Makagon · HDG 047° · CLEARED FOR TAKEOFF">© 2026 Теодор Макагон · HDG 047° · CLEARED FOR TAKEOFF</p>
+  </div></div>
+</section>
+
+</main>
+
+<!-- HUD -->
+<div class="alt-hud" aria-hidden="true">
+  <span>ALT <b id="alt">00000</b> FT</span>
+  <span>HDG <b>047°</b></span>
+  <span>SEC <b id="secNo">00</b><i>/07</i></span>
+</div>
+
+<script src="js/projects.js?v=5"></script>
+<script src="js/catalog.js?v=5"></script>
+<script src="js/main.js?v=6"></script>
+<script src="js/reel.js?v=4"></script>
+<script src="js/clip.js?v=3"></script>
+<script type="module" src="js/viewer.js?v=9"></script>
+</body>
+</html>
